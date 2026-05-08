@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | AI Video Maker{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2 class="fw-bold mb-2">Welcome Back</h2>
+        <p class="text-secondary mb-4">Login to manage your promotional video projects.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors|join:', ' }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Need an account? <a href="{% url 'accounts:register' %}">Register now</a>.</p>
+    </div>
+</div>
+{% endblock %}

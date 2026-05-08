@@ -1,0 +1,16 @@
+Sir, amader project-e multiple file upload section-e ekta bug chhilo. User image ba video file select korar poro upload thik moto submit hocchilo na. Prothome dekhlam form-er `enctype` thik ache, tai bujhlam problem-ta frontend-er simple form tag issue na.
+
+Tarpor code check kore dekhi main issue chhilo Django form layer-e. File input multiple thakleo backend-er field single file-er moto behave kortesilo. E jonno `images` ar `video_clips` ekadhik file thik vabe receive, bind, ar validate korte partchhilo na.
+
+Ei problem solve korar jonno ami custom `MultipleFileField` implement korechi. Eita multiple uploaded file properly handle kore. Tar sathe template update kore raw file input-er jaygay direct Django form field render korechi, jate frontend ar backend duita same configuration maintain kore.
+
+Ami validation part-o check kore ensure korechi je:
+- multiple image upload thik moto kaj kore
+- multiple video clip upload thik moto kaj kore
+- invalid file type hole proper error message show kore
+
+Shesh-e automated test likhe verify korechi je fix-ta stable ache ar future-e same issue abar na ashe.
+
+Viva-te short kore bolte paro:
+
+“Sir, bug-ta mainly Django form binding-e chhilo. Frontend-e multiple file input chhilo, but backend single file-er moto handle kortesilo. Ami custom multiple file field implement korechi, template-er input backend field-er sathe sync korechi, ar automated test diye verify korechi je multiple image ar video upload ekhon thik moto kaj kortese.”

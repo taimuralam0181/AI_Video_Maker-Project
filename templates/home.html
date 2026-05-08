@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Video Maker | Home{% endblock %}
+
+{% block content %}
+<section class="hero-panel">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="eyebrow">Final Year Project Demo</span>
+            <h1 class="display-5 fw-bold mt-3">Create promotional videos from your own script using fully local processing.</h1>
+            <p class="lead text-secondary mt-3">
+                Upload images, clips, music, and branding assets. The system combines them into a downloadable MP4 video using Django, MoviePy, FFmpeg, and lightweight offline tools only.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">Create Account</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-dark btn-lg">Login</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h5>Offline Workflow</h5>
+                    <p>No paid API integration. Media processing stays local.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Script to Video</h5>
+                    <p>Overlay your message on uploaded images and clips automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Teacher-Ready UI</h5>
+                    <p>Responsive Bootstrap dashboard with admin support and clean presentation.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Download & Share</h5>
+                    <p>Preview the final MP4, download it, and share its project link.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

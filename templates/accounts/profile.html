@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | AI Video Maker{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h2 class="fw-bold mb-1">Profile</h2>
+        <p class="text-secondary mb-0">Your account information and project activity.</p>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="content-card">
+            <h4 class="mb-3">User Details</h4>
+            <div class="profile-row"><span>Full Name</span><strong>{{ user.get_full_name|default:'Not provided' }}</strong></div>
+            <div class="profile-row"><span>Username</span><strong>{{ user.username }}</strong></div>
+            <div class="profile-row"><span>Email</span><strong>{{ user.email|default:'Not provided' }}</strong></div>
+            <div class="profile-row"><span>Joined</span><strong>{{ user.date_joined|date:'d M Y' }}</strong></div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Total Projects</span>
+                    <h3>{{ total_projects }}</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h3>{{ completed_projects }}</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Processing</span>
+                    <h3>{{ processing_projects }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
